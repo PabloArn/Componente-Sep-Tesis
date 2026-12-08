@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Aquí tengo el esquema oficial XSD v3.0 de la SEP ya saneado (ADR-03 / BR-05).
+  Lo guardo de forma local dentro del proyecto para no depender de descargas externas
+  y validar de forma estricta la estructura de los 8 nodos que envían las IPES.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="https://www.siged.sep.gob.mx/certificados/"
+           targetNamespace="https://www.siged.sep.gob.mx/certificados/"
+           elementFormDefault="qualified">
+
+    <!-- Tipo base para texto limpio sin espacios sobrantes al inicio o final -->
+    <xs:simpleType name="TextoLimpio">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:whiteSpace value="collapse"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Tipo exacto para CURP de 18 caracteres -->
+    <xs:simpleType name="TipoCurp">
+        <xs:restriction base="xs:string">
+            <xs:length value="18"/>
+            <xs:pattern value="[A-Z0-9]{18}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Tipo exacto para el número de serie del certificado (.cer) de 20 dígitos -->
+    <xs:simpleType name="TipoNoCertificado">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{20}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Elemento raíz Dec versión 3.0 exclusivo para IPES (tipoCertificado="5") -->
+    <xs:element name="Dec">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- 1. ServicioFirmante -->
+                <xs:element name="ServicioFirmante">
+                    <xs:complexType>
+                        <xs:attribute name="idEntidad" type="tns:TextoLimpio" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 2. Ipes -->
+                <xs:element name="Ipes">
+                    <xs:complexType>
+                        <xs:attribute name="idNombreInstitucion" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="nombreInstitucion" type="tns:TextoLimpio" use="optional"/>
+                        <xs:attribute name="idCampus" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="campus" type="tns:TextoLimpio" use="optional"/>
+                        <xs:attribute name="idEntidadFederativa" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="entidadFederativa" type="tns:TextoLimpio" use="optional"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 3. Responsable -->
+                <xs:element name="Responsable">
+                    <xs:complexType>
+                        <xs:attribute name="curp" type="tns:TipoCurp" use="required"/>
+                        <xs:attribute name="nombre" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="primerApellido" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="segundoApellido" type="xs:string" use="optional"/>
+                        <xs:attribute name="idCargo" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="cargo" type="tns:TextoLimpio" use="optional"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 4. Rvoe -->
+                <xs:element name="Rvoe">
+                    <xs:complexType>
+                        <xs:attribute name="numero" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="fechaExpedicion" type="xs:dateTime" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 5. Carrera -->
+                <xs:element name="Carrera">
+                    <xs:complexType>
+                        <xs:attribute name="idCarrera" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="nombreCarrera" type="tns:TextoLimpio" use="optional"/>
+                        <xs:attribute name="idTipoPeriodo" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="tipoPeriodo" type="tns:TextoLimpio" use="optional"/>
+                        <xs:attribute name="clavePlan" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="idNivelEstudios" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="nivelEstudios" type="tns:TextoLimpio" use="optional"/>
+                        <xs:attribute name="calificacionMinima" type="xs:decimal" use="required"/>
+                        <xs:attribute name="calificacionMaxima" type="xs:decimal" use="required"/>
+                        <xs:attribute name="calificacionMinimaAprobatoria" type="xs:decimal" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 6. Alumno -->
+                <xs:element name="Alumno">
+                    <xs:complexType>
+                        <xs:attribute name="numeroControl" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="curp" type="tns:TipoCurp" use="required"/>
+                        <xs:attribute name="nombre" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="primerApellido" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="segundoApellido" type="xs:string" use="optional"/>
+                        <xs:attribute name="idGenero" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="fechaNacimiento" type="xs:dateTime" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 7. Expedicion -->
+                <xs:element name="Expedicion">
+                    <xs:complexType>
+                        <xs:attribute name="idTipoCertificacion" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="tipoCertificacion" type="tns:TextoLimpio" use="optional"/>
+                        <xs:attribute name="fecha" type="xs:dateTime" use="required"/>
+                        <xs:attribute name="idLugarExpedicion" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="lugarExpedicion" type="tns:TextoLimpio" use="optional"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 8. Asignaturas y lista de Asignatura -->
+                <xs:element name="Asignaturas">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Asignatura" minOccurs="1" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:attribute name="idAsignatura" type="tns:TextoLimpio" use="required"/>
+                                    <xs:attribute name="claveAsignatura" type="tns:TextoLimpio" use="optional"/>
+                                    <xs:attribute name="nombre" type="tns:TextoLimpio" use="required"/>
+                                    <xs:attribute name="ciclo" type="tns:TextoLimpio" use="required"/>
+                                    <xs:attribute name="calificacion" type="xs:decimal" use="required"/>
+                                    <xs:attribute name="idObservaciones" type="tns:TextoLimpio" use="optional"/>
+                                    <xs:attribute name="observaciones" type="tns:TextoLimpio" use="optional"/>
+                                    <xs:attribute name="idTipoAsignatura" type="tns:TextoLimpio" use="required"/>
+                                    <xs:attribute name="tipoAsignatura" type="tns:TextoLimpio" use="optional"/>
+                                    <xs:attribute name="creditos" type="xs:decimal" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="total" type="xs:positiveInteger" use="required"/>
+                        <xs:attribute name="asignadas" type="xs:positiveInteger" use="required"/>
+                        <xs:attribute name="promedio" type="xs:decimal" use="required"/>
+                        <xs:attribute name="totalCreditos" type="xs:decimal" use="required"/>
+                        <xs:attribute name="creditosObtenidos" type="xs:decimal" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- 9 y 10. Nodos agregados por la SEP en Fase 2 (opcionales en Fase 1) -->
+                <xs:element name="Dreoe" minOccurs="0">
+                    <xs:complexType>
+                        <xs:attribute name="fechaDreoe" type="xs:dateTime" use="required"/>
+                        <xs:attribute name="selloDec" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="noCertificadoDreoe" type="tns:TipoNoCertificado" use="required"/>
+                        <xs:attribute name="curp" type="tns:TipoCurp" use="required"/>
+                        <xs:attribute name="idCargo" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="selloDreoe" type="tns:TextoLimpio" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="SepIpes" minOccurs="0">
+                    <xs:complexType>
+                        <xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/>
+                        <xs:attribute name="folioDigital" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="fechaSepIpes" type="xs:dateTime" use="required"/>
+                        <xs:attribute name="selloDreoe" type="tns:TextoLimpio" use="required"/>
+                        <xs:attribute name="noCertificadoSepIpes" type="tns:TipoNoCertificado" use="required"/>
+                        <xs:attribute name="selloSepIpes" type="tns:TextoLimpio" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+
+            <xs:attribute name="version" type="xs:string" use="required" fixed="3.0"/>
+            <xs:attribute name="tipoCertificado" type="xs:string" use="required" fixed="5"/>
+            <xs:attribute name="folioControl" type="tns:TextoLimpio" use="required"/>
+            <xs:attribute name="sello" type="tns:TextoLimpio" use="required"/>
+            <xs:attribute name="certificadoResponsable" type="tns:TextoLimpio" use="required"/>
+            <xs:attribute name="noCertificadoResponsable" type="tns:TipoNoCertificado" use="required"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Dec [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<Dec xmlns="https://www.siged.sep.gob.mx/certificados/"
+     version="3.0"
+     tipoCertificado="5"
+     folioControl="IALD999999"
+     sello="Q2FkZW5hRmlybWFkYQ=="
+     certificadoResponsable="TUlJRENUQ0NBZlNnQXdJQkFnSVU="
+     noCertificadoResponsable="30001000000400002434">
+    <ServicioFirmante idEntidad="31234"/>
+    <Ipes idNombreInstitucion="31234" nombreInstitucion="&xxe;" idCampus="31001" idEntidadFederativa="30"/>
+</Dec>

@@ -1,0 +1,27 @@
+# Aquí guardo la configuración general del componente SEP para la Iteración 1
+server:
+  port: 8080
+  error:
+    # Aquí desactivo que Spring muestre detalles internos si ocurre un error (OWASP ASVS V7.4)
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: componente-sep-dec-v3
+
+# Aquí configuro las rutas externas de mis esquemas y límites de seguridad (ADR-03)
+sep:
+  dec:
+    xsd-path: classpath:schemas/IPESCertificado1_0.xsd
+    max-payload-bytes: 5242880 # 5 MB máximo por certificado
+    api-key-pruebas: SEP-DEV-KEY-2026
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

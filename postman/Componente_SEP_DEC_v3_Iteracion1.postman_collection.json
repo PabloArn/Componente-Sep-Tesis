@@ -1,0 +1,148 @@
+{
+  "info": {
+    "name": "Componente SEP DEC v3.0 — Iteración 1 (TS-11)",
+    "description": "Colección de pruebas para la Iteración 1: estado del servicio, XML válido, ataque XXE y error en materias Complementarias.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Estado del Componente SEP (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/sep/dec/estado",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "sep",
+            "dec",
+            "estado"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Fase 1 - XML DEC v3.0 Válido (HTTP 200 / Estado 0)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "SEP-DEV-KEY-2026"
+          },
+          {
+            "key": "X-IPES-Entidad",
+            "value": "31234"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idEntidad\": \"31234\",\n  \"folioControl\": \"IALD917100\",\n  \"idempotencyKey\": \"f81d4fae-7dec-11d0-a765-00a0c91e6bf6\",\n  \"sha256Xml\": \"b3151689e44a06e76b811fd18aa80f1c2063b53747ff9edc2084cf4ea4103da0\",\n  \"xmlDecBase64\": \"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPERlYyB4bWxucz0iaHR0cHM6Ly93d3cuc2lnZWQuc2VwLmdvYi5teC9jZXJ0aWZpY2Fkb3MvIgogICAgIHZlcnNpb249IjMuMCIKICAgICB0aXBvQ2VydGlmaWNhZG89IjUiCiAgICAgZm9saW9Db250cm9sPSJJQUxEOTE3MTAwIgogICAgIHNlbGxvPSJRMkZrWlc1aFJtbHliV0ZrWVVSbFVISjFaV0poVWxOQlUwaEJNalUyIgogICAgIGNlcnRpZmljYWRvUmVzcG9uc2FibGU9IlRVbEpSRU5VUTBOQlpsTm5RWGRKUWtGblNWVlFVbFZGUWtFPSIKICAgICBub0NlcnRpZmljYWRvUmVzcG9uc2FibGU9IjMwMDAxMDAwMDAwNDAwMDAyNDM0Ij4KICAgIDxTZXJ2aWNpb0Zpcm1hbnRlIGlkRW50aWRhZD0iMzEyMzQiLz4KICAgIDxJcGVzIGlkTm9tYnJlSW5zdGl0dWNpb249IjMxMjM0IiBub21icmVJbnN0aXR1Y2lvbj0iVW5pdmVyc2lkYWQgZGUgUHJ1ZWJhIFZlcmFjcnV6IiBpZENhbXB1cz0iMzEwMDEiIGNhbXB1cz0iQ2FtcHVzIFhhbGFwYSIgaWRFbnRpZGFkRmVkZXJhdGl2YT0iMzAiIGVudGlkYWRGZWRlcmF0aXZhPSJWZXJhY3J1eiIvPgogICAgPFJlc3BvbnNhYmxlIGN1cnA9IkdVTUo4MDAxMDFIVlpSTkwwOSIgbm9tYnJlPSJKVUFOIE1BTlVFTCIgcHJpbWVyQXBlbGxpZG89IkdVVElFUlJFWiIgc2VndW5kb0FwZWxsaWRvPSJNRU5ERVoiIGlkQ2FyZ289IjEiIGNhcmdvPSJSRUNUT1IiLz4KICAgIDxSdm9lIG51bWVybz0iUlZPRS0yMDIwLTAwMSIgZmVjaGFFeHBlZGljaW9uPSIyMDIwLTA4LTE1VDEwOjAwOjAwIi8+CiAgICA8Q2FycmVyYSBpZENhcnJlcmE9IkxJU1RJMDEiIG5vbWJyZUNhcnJlcmE9IkluZ2VuaWVyaWEgZW4gU2lzdGVtYXMgeSBUZWNub2xvZ2lhcyBkZSBsYSBJbmZvcm1hY2lvbiIgaWRUaXBvUGVyaW9kbz0iOTEiIHRpcG9QZXJpb2RvPSJTZW1lc3RyYWwiIGNsYXZlUGxhbj0iMjAyMCIgaWROaXZlbEVzdHVkaW9zPSI4MSIgbml2ZWxFc3R1ZGlvcz0iTGljZW5jaWF0dXJhIiBjYWxpZmljYWNpb25NaW5pbWE9IjUuMDAiIGNhbGlmaWNhY2lvbk1heGltYT0iMTAuMDAiIGNhbGlmaWNhY2lvbk1pbmltYUFwcm9iYXRvcmlhPSI2LjAwIi8+CiAgICA8QWx1bW5vIG51bWVyb0NvbnRyb2w9IlMyMzAwMTIzNCIgY3VycD0iQUFDUDA1MDMyMkhWWlJOTDAxIiBub21icmU9IlBBQkxPIiBwcmltZXJBcGVsbGlkbz0iQVJOQVVEIiBzZWd1bmRvQXBlbGxpZG89IkNSVVoiIGlkR2VuZXJvPSIyNTEiIGZlY2hhTmFjaW1pZW50bz0iMjAwNS0wMy0yMlQwMDowMDowMCIvPgogICAgPEV4cGVkaWNpb24gaWRUaXBvQ2VydGlmaWNhY2lvbj0iNzkiIHRpcG9DZXJ0aWZpY2FjaW9uPSJUT1RBTCIgZmVjaGE9IjIwMjYtMTItMDFUMTI6MDA6MDAiIGlkTHVnYXJFeHBlZGljaW9uPSIzMCIgbHVnYXJFeHBlZGljaW9uPSJWZXJhY3J1eiIvPgogICAgPEFzaWduYXR1cmFzIHRvdGFsPSIyIiBhc2lnbmFkYXM9IjMiIHByb21lZGlvPSI5LjUwIiB0b3RhbENyZWRpdG9zPSIxNi4wMCIgY3JlZGl0b3NPYnRlbmlkb3M9IjE2LjAwIj4KICAgICAgICA8QXNpZ25hdHVyYSBpZEFzaWduYXR1cmE9Ik1BVDAxIiBjbGF2ZUFzaWduYXR1cmE9IlNFRzEwMSIgbm9tYnJlPSJTZWd1cmlkYWQgSW5mb3JtYXRpY2EiIGNpY2xvPSIyMDI1LTEiIGNhbGlmaWNhY2lvbj0iOS4wMCIgaWRUaXBvQXNpZ25hdHVyYT0iMjYzIiB0aXBvQXNpZ25hdHVyYT0iT2JsaWdhdG9yaWEiIGNyZWRpdG9zPSI4LjAwIi8+CiAgICAgICAgPEFzaWduYXR1cmEgaWRBc2lnbmF0dXJhPSJNQVQwMiIgY2xhdmVBc2lnbmF0dXJhPSJBUlEyMDIiIG5vbWJyZT0iQXJxdWl0ZWN0dXJhIEVtcHJlc2FyaWFsIiBjaWNsbz0iMjAyNS0yIiBjYWxpZmljYWNpb249IjEwLjAwIiBpZFRpcG9Bc2lnbmF0dXJhPSIyNjMiIHRpcG9Bc2lnbmF0dXJhPSJPYmxpZ2F0b3JpYSIgY3JlZGl0b3M9IjguMDAiLz4KICAgICAgICA8QXNpZ25hdHVyYSBpZEFzaWduYXR1cmE9Ik1BVDAzIiBjbGF2ZUFzaWduYXR1cmE9IkRFUDAwMSIgbm9tYnJlPSJUYWxsZXIgRGVwb3J0aXZvIENvbXBsZW1lbnRhcmlvIiBjaWNsbz0iMjAyNS0yIiBjYWxpZmljYWNpb249IjguMDAiIGlkVGlwb0FzaWduYXR1cmE9IjI2NiIgdGlwb0FzaWduYXR1cmE9IkNvbXBsZW1lbnRhcmlhIiBjcmVkaXRvcz0iMi4wMCIvPgogICAgPC9Bc2lnbmF0dXJhcz4KPC9EZWM+Cg==\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/sep/dec/autenticacion-fea",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "sep",
+            "dec",
+            "autenticacion-fea"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Prueba Negativa OWASP - Ataque XXE (HTTP 400 / Código 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "SEP-DEV-KEY-2026"
+          },
+          {
+            "key": "X-IPES-Entidad",
+            "value": "31234"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idEntidad\": \"31234\",\n  \"folioControl\": \"IALD999999\",\n  \"idempotencyKey\": \"11111111-2222-3333-4444-555555555555\",\n  \"sha256Xml\": \"1643e90982650e93b7d949630b582ab43680b1089dea485d316a5dd4dd1daed1\",\n  \"xmlDecBase64\": \"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIERlYyBbCiAgPCFFTlRJVFkgeHhlIFNZU1RFTSAiZmlsZTovLy9ldGMvcGFzc3dkIj4KXT4KPERlYyB4bWxucz0iaHR0cHM6Ly93d3cuc2lnZWQuc2VwLmdvYi5teC9jZXJ0aWZpY2Fkb3MvIgogICAgIHZlcnNpb249IjMuMCIKICAgICB0aXBvQ2VydGlmaWNhZG89IjUiCiAgICAgZm9saW9Db250cm9sPSJJQUxEOTk5OTk5IgogICAgIHNlbGxvPSJRMkZrWlc1aFJtbHliV0ZrWVE9PSIKICAgICBjZXJ0aWZpY2Fkb1Jlc3BvbnNhYmxlPSJUVWxKUkVOVVEwTkJabE5uUVhkSlFrRm5TVlU9IgogICAgIG5vQ2VydGlmaWNhZG9SZXNwb25zYWJsZT0iMzAwMDEwMDAwMDA0MDAwMDI0MzQiPgogICAgPFNlcnZpY2lvRmlybWFudGUgaWRFbnRpZGFkPSIzMTIzNCIvPgogICAgPElwZXMgaWROb21icmVJbnN0aXR1Y2lvbj0iMzEyMzQiIG5vbWJyZUluc3RpdHVjaW9uPSImeHhlOyIgaWRDYW1wdXM9IjMxMDAxIiBpZEVudGlkYWRGZWRlcmF0aXZhPSIzMCIvPgo8L0RlYz4K\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/sep/dec/autenticacion-fea",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "sep",
+            "dec",
+            "autenticacion-fea"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Prueba Negativa SEP - Error en Materia Complementaria (HTTP 422 / Código 304)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "SEP-DEV-KEY-2026"
+          },
+          {
+            "key": "X-IPES-Entidad",
+            "value": "31234"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idEntidad\": \"31234\",\n  \"folioControl\": \"IALD917101\",\n  \"idempotencyKey\": \"66666666-7777-8888-9999-000000000000\",\n  \"sha256Xml\": \"67b1b58910578223413c488b7f0e3866eb14094605f5a7b3ee4a94d46ba14274\",\n  \"xmlDecBase64\": \"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPERlYyB4bWxucz0iaHR0cHM6Ly93d3cuc2lnZWQuc2VwLmdvYi5teC9jZXJ0aWZpY2Fkb3MvIgogICAgIHZlcnNpb249IjMuMCIKICAgICB0aXBvQ2VydGlmaWNhZG89IjUiCiAgICAgZm9saW9Db250cm9sPSJJQUxEOTE3MTAwIgogICAgIHNlbGxvPSJRMkZrWlc1aFJtbHliV0ZrWVVSbFVISjFaV0poVWxOQlUwaEJNalUyIgogICAgIGNlcnRpZmljYWRvUmVzcG9uc2FibGU9IlRVbEpSRU5VUTBOQlpsTm5RWGRKUWtGblNWVlFVbFZGUWtFPSIKICAgICBub0NlcnRpZmljYWRvUmVzcG9uc2FibGU9IjMwMDAxMDAwMDAwNDAwMDAyNDM0Ij4KICAgIDxTZXJ2aWNpb0Zpcm1hbnRlIGlkRW50aWRhZD0iMzEyMzQiLz4KICAgIDxJcGVzIGlkTm9tYnJlSW5zdGl0dWNpb249IjMxMjM0IiBub21icmVJbnN0aXR1Y2lvbj0iVW5pdmVyc2lkYWQgZGUgUHJ1ZWJhIFZlcmFjcnV6IiBpZENhbXB1cz0iMzEwMDEiIGNhbXB1cz0iQ2FtcHVzIFhhbGFwYSIgaWRFbnRpZGFkRmVkZXJhdGl2YT0iMzAiIGVudGlkYWRGZWRlcmF0aXZhPSJWZXJhY3J1eiIvPgogICAgPFJlc3BvbnNhYmxlIGN1cnA9IkdVTUo4MDAxMDFIVlpSTkwwOSIgbm9tYnJlPSJKVUFOIE1BTlVFTCIgcHJpbWVyQXBlbGxpZG89IkdVVElFUlJFWiIgc2VndW5kb0FwZWxsaWRvPSJNRU5ERVoiIGlkQ2FyZ289IjEiIGNhcmdvPSJSRUNUT1IiLz4KICAgIDxSdm9lIG51bWVybz0iUlZPRS0yMDIwLTAwMSIgZmVjaGFFeHBlZGljaW9uPSIyMDIwLTA4LTE1VDEwOjAwOjAwIi8+CiAgICA8Q2FycmVyYSBpZENhcnJlcmE9IkxJU1RJMDEiIG5vbWJyZUNhcnJlcmE9IkluZ2VuaWVyaWEgZW4gU2lzdGVtYXMgeSBUZWNub2xvZ2lhcyBkZSBsYSBJbmZvcm1hY2lvbiIgaWRUaXBvUGVyaW9kbz0iOTEiIHRpcG9QZXJpb2RvPSJTZW1lc3RyYWwiIGNsYXZlUGxhbj0iMjAyMCIgaWROaXZlbEVzdHVkaW9zPSI4MSIgbml2ZWxFc3R1ZGlvcz0iTGljZW5jaWF0dXJhIiBjYWxpZmljYWNpb25NaW5pbWE9IjUuMDAiIGNhbGlmaWNhY2lvbk1heGltYT0iMTAuMDAiIGNhbGlmaWNhY2lvbk1pbmltYUFwcm9iYXRvcmlhPSI2LjAwIi8+CiAgICA8QWx1bW5vIG51bWVyb0NvbnRyb2w9IlMyMzAwMTIzNCIgY3VycD0iQUFDUDA1MDMyMkhWWlJOTDAxIiBub21icmU9IlBBQkxPIiBwcmltZXJBcGVsbGlkbz0iQVJOQVVEIiBzZWd1bmRvQXBlbGxpZG89IkNSVVoiIGlkR2VuZXJvPSIyNTEiIGZlY2hhTmFjaW1pZW50bz0iMjAwNS0wMy0yMlQwMDowMDowMCIvPgogICAgPEV4cGVkaWNpb24gaWRUaXBvQ2VydGlmaWNhY2lvbj0iNzkiIHRpcG9DZXJ0aWZpY2FjaW9uPSJUT1RBTCIgZmVjaGE9IjIwMjYtMTItMDFUMTI6MDA6MDAiIGlkTHVnYXJFeHBlZGljaW9uPSIzMCIgbHVnYXJFeHBlZGljaW9uPSJWZXJhY3J1eiIvPgogICAgPEFzaWduYXR1cmFzIHRvdGFsPSIzIiBhc2lnbmFkYXM9IjMiIHByb21lZGlvPSI5LjAwIiB0b3RhbENyZWRpdG9zPSIxOC4wMCIgY3JlZGl0b3NPYnRlbmlkb3M9IjE4LjAwIj4KICAgICAgICA8QXNpZ25hdHVyYSBpZEFzaWduYXR1cmE9Ik1BVDAxIiBjbGF2ZUFzaWduYXR1cmE9IlNFRzEwMSIgbm9tYnJlPSJTZWd1cmlkYWQgSW5mb3JtYXRpY2EiIGNpY2xvPSIyMDI1LTEiIGNhbGlmaWNhY2lvbj0iOS4wMCIgaWRUaXBvQXNpZ25hdHVyYT0iMjYzIiB0aXBvQXNpZ25hdHVyYT0iT2JsaWdhdG9yaWEiIGNyZWRpdG9zPSI4LjAwIi8+CiAgICAgICAgPEFzaWduYXR1cmEgaWRBc2lnbmF0dXJhPSJNQVQwMiIgY2xhdmVBc2lnbmF0dXJhPSJBUlEyMDIiIG5vbWJyZT0iQXJxdWl0ZWN0dXJhIEVtcHJlc2FyaWFsIiBjaWNsbz0iMjAyNS0yIiBjYWxpZmljYWNpb249IjEwLjAwIiBpZFRpcG9Bc2lnbmF0dXJhPSIyNjMiIHRpcG9Bc2lnbmF0dXJhPSJPYmxpZ2F0b3JpYSIgY3JlZGl0b3M9IjguMDAiLz4KICAgICAgICA8QXNpZ25hdHVyYSBpZEFzaWduYXR1cmE9Ik1BVDAzIiBjbGF2ZUFzaWduYXR1cmE9IkRFUDAwMSIgbm9tYnJlPSJUYWxsZXIgRGVwb3J0aXZvIENvbXBsZW1lbnRhcmlvIiBjaWNsbz0iMjAyNS0yIiBjYWxpZmljYWNpb249IjguMDAiIGlkVGlwb0FzaWduYXR1cmE9IjI2NiIgdGlwb0FzaWduYXR1cmE9IkNvbXBsZW1lbnRhcmlhIiBjcmVkaXRvcz0iMi4wMCIvPgogICAgPC9Bc2lnbmF0dXJhcz4KPC9EZWM+Cg==\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/sep/dec/autenticacion-fea",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "sep",
+            "dec",
+            "autenticacion-fea"
+          ]
+        }
+      }
+    }
+  ]
+}

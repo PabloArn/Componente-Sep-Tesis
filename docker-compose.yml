@@ -1,0 +1,13 @@
+# Aquí dejo listo el entorno opcional con PostgreSQL 16 y el script SQL de TS-10
+services:
+  postgres-sep:
+    image: postgres:16-alpine
+    container_name: sep_dec_postgres
+    environment:
+      POSTGRES_DB: sep_dec_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: sep_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./src/main/resources/db/migration/V1__init_componente_sep_dec_v3.sql:/docker-entrypoint-initdb.d/V1__init.sql

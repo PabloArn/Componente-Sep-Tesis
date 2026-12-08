@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dec xmlns="https://www.siged.sep.gob.mx/certificados/"
+     version="3.0"
+     tipoCertificado="5"
+     folioControl="IALD917100"
+     sello="Q2FkZW5hRmlybWFkYURlUHJ1ZWJhUlNBU0hBMjU2"
+     certificadoResponsable="TUlJRENUQ0NBZlNnQXdJQkFnSVVQUlVFQkE="
+     noCertificadoResponsable="30001000000400002434">
+    <ServicioFirmante idEntidad="31234"/>
+    <Ipes idNombreInstitucion="31234" nombreInstitucion="Universidad de Prueba Veracruz" idCampus="31001" campus="Campus Xalapa" idEntidadFederativa="30" entidadFederativa="Veracruz"/>
+    <Responsable curp="GUMJ800101HVZRNL09" nombre="JUAN MANUEL" primerApellido="GUTIERREZ" segundoApellido="MENDEZ" idCargo="1" cargo="RECTOR"/>
+    <Rvoe numero="RVOE-2020-001" fechaExpedicion="2020-08-15T10:00:00"/>
+    <Carrera idCarrera="LISTI01" nombreCarrera="Ingenieria en Sistemas y Tecnologias de la Informacion" idTipoPeriodo="91" tipoPeriodo="Semestral" clavePlan="2020" idNivelEstudios="81" nivelEstudios="Licenciatura" calificacionMinima="5.00" calificacionMaxima="10.00" calificacionMinimaAprobatoria="6.00"/>
+    <Alumno numeroControl="S23001234" curp="AACP050322HVZRNL01" nombre="PABLO" primerApellido="ARNAUD" segundoApellido="CRUZ" idGenero="251" fechaNacimiento="2005-03-22T00:00:00"/>
+    <Expedicion idTipoCertificacion="79" tipoCertificacion="TOTAL" fecha="2026-12-01T12:00:00" idLugarExpedicion="30" lugarExpedicion="Veracruz"/>
+    <Asignaturas total="3" asignadas="3" promedio="9.00" totalCreditos="18.00" creditosObtenidos="18.00">
+        <Asignatura idAsignatura="MAT01" claveAsignatura="SEG101" nombre="Seguridad Informatica" ciclo="2025-1" calificacion="9.00" idTipoAsignatura="263" tipoAsignatura="Obligatoria" creditos="8.00"/>
+        <Asignatura idAsignatura="MAT02" claveAsignatura="ARQ202" nombre="Arquitectura Empresarial" ciclo="2025-2" calificacion="10.00" idTipoAsignatura="263" tipoAsignatura="Obligatoria" creditos="8.00"/>
+        <Asignatura idAsignatura="MAT03" claveAsignatura="DEP001" nombre="Taller Deportivo Complementario" ciclo="2025-2" calificacion="8.00" idTipoAsignatura="266" tipoAsignatura="Complementaria" creditos="2.00"/>
+    </Asignaturas>
+</Dec>
